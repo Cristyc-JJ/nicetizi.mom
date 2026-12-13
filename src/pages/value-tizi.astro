@@ -1,0 +1,41 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BrandIndexList from '../components/BrandIndexList.astro';
+import PlanComparisonTable from '../components/PlanComparisonTable.astro';
+import { BRANDS } from '../data/brands';
+
+const valueBrands = BRANDS.filter((b) => b.categories.includes('value'));
+---
+
+<BaseLayout
+  title="2026–2027 高性价比梯子推荐：每 GB 成本与倍率核算｜好梯子"
+  description="高性价比梯子推荐专题：结合月付价格、标称流量与 1x 倍率计算每 GB 真实流量成本。"
+  canonicalPath="/value-tizi/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '性价比梯子推荐' }]} />
+      <span class="ed-kicker">COST-PER-GB ANALYSIS</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        2026–2027 高性价比梯子推荐：单位成本与 1x 倍率对比
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:18px;">
+        真实单位成本 = 实付价格 ÷（标称流量 ÷ 节点流量倍率）。以下品牌在 1x 透明倍率或大流量梯度上表现均衡。
+      </p>
+      <div class="ed-callout">
+        <a href="/knowledge/plans-lines/how-to-calc-cost-per-gb/">查看每 GB 流量成本详细计算方法 →</a>
+      </div>
+    </div>
+  </section>
+
+  <BrandIndexList brands={valueBrands} title="高性价比收录品牌" kicker="VALUE SELECTION" />
+
+  <section class="ed-section">
+    <div class="ed-container">
+      <h2 class="ed-section-title" style="margin-bottom:14px;">全周期套餐成本对照表</h2>
+      <PlanComparisonTable brands={valueBrands} showAllPlans={true} />
+    </div>
+  </section>
+</BaseLayout>

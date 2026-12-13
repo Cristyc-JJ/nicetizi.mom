@@ -1,0 +1,44 @@
+/* V2.0 品牌档案详情页样式 */
+.ed-brand-hero {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border-strong);
+  border-top: 3px solid var(--ed-ink);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.ed-brand-hero.is-featured {
+  border-top-color: var(--ed-vermilion);
+}
+
+.ed-brand-hero-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .ed-brand-hero-top {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.ed-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 10px 14px;
+  font-size: 0.88rem;
+}
+
+.ed-dl dt {
+  font-weight: 700;
+  color: var(--ed-muted);
+}
+
+.ed-dl dd {
+  margin: 0;
+  color: var(--ed-ink);
+}

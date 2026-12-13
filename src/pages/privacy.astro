@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="隐私政策｜好梯子"
+  description="好梯子（nicetizi.mom）隐私政策：说明纯静态网站的数据处理方式、无用户注册收集及第三方外链跳转说明。"
+  canonicalPath="/privacy/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '隐私政策' }]} />
+      <span class="ed-kicker">PRIVACY POLICY</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:14px;">隐私政策</h1>
+      <div class="ed-card" style="max-width:780px;line-height:1.8;">
+        <p>好梯子（https://nicetizi.mom）为纯静态资料与内容站点，不提供站内账号注册、不收集用户个人身份信息、不记录用户的订阅链接或代理连接日志。</p>
+        <p>站内搜索功能由本地静态构建的 Pagefind 索引在浏览器端直接完成，不会将你的搜索词上传至第三方搜索后端。</p>
+        <p>当你点击各品牌档案中的「官方注册入口」跳转至第三方服务商官网时，该第三方网站的隐私条款与数据安全规范由对应服务商自行负责。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

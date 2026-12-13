@@ -1,0 +1,27 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SelectionGuide from '../components/SelectionGuide.astro';
+---
+
+<BaseLayout
+  title="梯子选购指南：六步核验法与购前必查清单｜好梯子"
+  description="好梯子六步选购指南：从确定使用设备、预算周期、流量倍率核算到线路核验与客户端兼容性检查，帮你系统做出购买决策。"
+  canonicalPath="/guides/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '选购指南' }]} />
+      <span class="ed-kicker">BUYING METHODOLOGY</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        2026–2027 梯子选购指南与核验路径
+      </h1>
+      <p class="ed-section-desc">
+        购买任何跨境网络服务前，请按以下六个步骤依次核对设备、预算、流量倍率、线路资料、客户端与退款条款。
+      </p>
+    </div>
+  </section>
+
+  <SelectionGuide />
+</BaseLayout>

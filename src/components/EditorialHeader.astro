@@ -1,0 +1,114 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: '梯子推荐', href: '/tizi-tuijian/' },
+  { label: '梯子排行榜', href: '/ranking/' },
+  { label: '品牌档案', href: '/brands/' },
+  { label: '套餐价格', href: '/plans/' },
+  { label: '客户端教程', href: '/clients/' },
+  { label: '线路知识', href: '/lines/' },
+  { label: '深度评测', href: '/reviews/' },
+  { label: '知识库', href: '/knowledge/' },
+];
+
+const quickTabs = [
+  { label: '边缘节点（主推）', href: '/brands/bianyuanjiedian/', featured: true },
+  { label: '梯子推荐', href: '/tizi-tuijian/' },
+  { label: '稳定梯子', href: '/stable-tizi/' },
+  { label: '便宜梯子', href: '/cheap-tizi/' },
+  { label: '高性价比', href: '/value-tizi/' },
+  { label: '手机梯子', href: '/knowledge/clients/mobile-vs-desktop-tizi/' },
+  { label: '电脑梯子', href: '/clients/' },
+  { label: '选购指南', href: '/guides/' },
+  { label: '故障排查', href: '/troubleshooting/' },
+];
+---
+
+<header class="ed-header">
+  <div class="ed-container">
+    <div class="ed-header-inner">
+      <a class="ed-brand" href="/" aria-label="好梯子首页">
+        <span class="ed-brand-mark" aria-hidden="true">梯</span>
+        <span class="ed-brand-name">好梯子</span>
+      </a>
+
+      <nav class="ed-nav" aria-label="主导航">
+        {
+          navItems.map((item) => {
+            const isActive = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+            return (
+              <a class={`ed-nav-link ${isActive ? 'is-active' : ''}`} href={item.href}>
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <div class="ed-header-tools">
+        <a class="ed-search-trigger" href="/search/" aria-label="搜索全站内容">
+          <span>搜索</span>
+        </a>
+        <button
+          type="button"
+          class="ed-menu-btn"
+          id="ed-menu-toggle"
+          aria-expanded="false"
+          aria-controls="ed-mobile-drawer"
+          aria-label="打开导航菜单"
+        >
+          菜单
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ed-subnav">
+    <div class="ed-container">
+      <div class="ed-subnav-scroll" aria-label="快捷专题入口">
+        {
+          quickTabs.map((t) => (
+            <a class={`ed-subnav-link ${t.featured ? 'is-featured' : ''}`} href={t.href}>
+              {t.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="ed-mobile-drawer" id="ed-mobile-drawer" aria-hidden="true">
+    <div class="ed-container">
+      <div class="ed-mobile-nav-grid">
+        {
+          navItems.map((item) => {
+            const isActive = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+            return (
+              <a class={`ed-mobile-link ${isActive ? 'is-active' : ''}`} href={item.href}>
+                {item.label}
+              </a>
+            );
+          })
+        }
+        <a class="ed-mobile-link" href="/guides/">六步选购指南</a>
+        <a class="ed-mobile-link" href="/troubleshooting/">故障排查</a>
+        <a class="ed-mobile-link" href="/faq/">常见问题 FAQ</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('ed-menu-toggle');
+    const drawer = document.getElementById('ed-mobile-drawer');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', function () {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    });
+  })();
+</script>

@@ -1,0 +1,97 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ed-bg);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-sans);
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--ed-ink);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--ed-vermilion);
+}
+
+h1, h2, h3, h4 {
+  color: var(--ed-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.ed-container {
+  width: 100%;
+  max-width: var(--ed-max-width);
+  margin: 0 auto;
+  padding-inline: var(--ed-gutter);
+}
+
+.ed-section {
+  padding-block: 44px;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-section-tight {
+  padding-block: 28px;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-kicker {
+  display: inline-block;
+  font-family: var(--ed-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ed-vermilion);
+  margin-bottom: 8px;
+}
+
+.ed-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ed-border-strong);
+}
+
+.ed-section-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.ed-section-desc {
+  margin: 6px 0 0;
+  color: var(--ed-muted);
+  font-size: 0.92rem;
+  max-width: 680px;
+}

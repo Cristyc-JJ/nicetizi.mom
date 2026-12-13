@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  size?: number;
+  featured?: boolean;
+}
+
+const { src, alt, size = 40, featured = false } = Astro.props;
+---
+
+<span
+  class={`ed-logo-frame ${featured ? 'is-featured' : ''}`}
+  style={`width:${size}px;height:${size}px;`}
+>
+  <img
+    src={src}
+    alt={alt}
+    width={size}
+    height={size}
+    loading="lazy"
+    decoding="async"
+    class="ed-logo-img"
+  />
+</span>

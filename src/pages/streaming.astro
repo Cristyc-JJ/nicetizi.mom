@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="流媒体网络专题：Netflix、Disney+ 与 YouTube 4K 流量规划｜好梯子"
+  description="流媒体观看与 4K 码率流量规划：了解原生 IP 解锁、流量倍率对 4K 视频消耗的影响以及客户端分流建议。"
+  canonicalPath="/streaming/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '流媒体专题' }]} />
+      <span class="ed-kicker">STREAMING & BANDWIDTH</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        流媒体网络专题：解锁原理与 4K 流量核算
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:24px;">
+        高清流媒体观看对持续吞吐与流量倍率极为敏感。观看 4K 视频每小时约消耗 5–8GB 流量，建议优先选用 1x 倍率或 200GB 以上月付梯度。
+      </p>
+
+      <div class="ed-card">
+        <h2 style="margin:0 0 10px;font-size:1.15rem;">流媒体场景核对要点</h2>
+        <ul style="margin:0;padding-left:18px;font-size:0.9rem;line-height:1.8;">
+          <li><strong>1x 倍率优先</strong>：高倍率节点会导致 4K 观影流量成倍扣除，选购前先核对倍率说明。</li>
+          <li><strong>分流策略</strong>：在客户端使用 Rule 分流模式，将流媒体分组单独指向支持解锁的港/新/日节点。</li>
+          <li><strong>大流量梯度</strong>：高频观影可重点对比 <a href="/brands/jilianyun/">极连云（200GB–1TB）</a>、<a href="/brands/sujie/">速界（150GB–1200GB）</a> 与 <a href="/brands/bianyuanjiedian/">边缘节点（120GB 1x 倍率）</a>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+import '../../styles/pages/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandIndexList from '../../components/BrandIndexList.astro';
+import PlanComparisonTable from '../../components/PlanComparisonTable.astro';
+import { BRANDS } from '../../data/brands';
+import { RANKING_CATEGORIES } from '../../data/rankings';
+
+export function getStaticPaths() {
+  return RANKING_CATEGORIES.map((cat) => ({
+    params: { category: cat.slug },
+    props: { cat },
+  }));
+}
+
+const { cat } = Astro.props;
+const filteredBrands =
+  cat.filterKey === 'all'
+    ? BRANDS
+    : BRANDS.filter((b) => b.categories.includes(cat.filterKey));
+---
+
+<BaseLayout
+  title={`${cat.title}（2026–2027）｜好梯子`}
+  description={cat.description}
+  canonicalPath={`/ranking/${cat.slug}/`}
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '梯子排行榜', href: '/ranking/' }, { label: cat.title }]} />
+      <span class="ed-tag ed-tag-vermilion" style="margin-bottom:8px;">{cat.badge}</span>
+      <h1 class="ed-section-title" style="font-size:1.9rem;margin-bottom:10px;">{cat.title}</h1>
+      <p class="ed-section-desc" style="margin-bottom:18px;">{cat.description}</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {
+          RANKING_CATEGORIES.map((item) => (
+            <a
+              class={`ed-btn ed-btn-sm ${item.slug === cat.slug ? 'ed-btn-primary' : 'ed-btn-outline'}`}
+              href={`/ranking/${item.slug}/`}
+            >
+              {item.title}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <BrandIndexList brands={filteredBrands} title={`${cat.title}筛选结果（${filteredBrands.length} 家）`} kicker="FILTERED RESULTS" />
+
+  <section class="ed-section">
+    <div class="ed-container">
+      <h2 class="ed-section-title" style="margin-bottom:14px;">筛选品牌套餐资料对比</h2>
+      <PlanComparisonTable brands={filteredBrands} showAllPlans={false} />
+    </div>
+  </section>
+</BaseLayout>

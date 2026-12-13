@@ -1,0 +1,36 @@
+/* 好梯子 nicetizi.mom V2.0 Site DNA — 现代编辑部 × 网络选购杂志 */
+:root {
+  /* 纸感暖白与墨色层级 */
+  --ed-bg: #F6F5F0;
+  --ed-surface: #FFFFFF;
+  --ed-surface-alt: #FAF9F5;
+  --ed-ink: #202320;
+  --ed-muted: #727872;
+  --ed-subtle: #969B94;
+
+  /* 强调色与辅助色 */
+  --ed-vermilion: #E45138;
+  --ed-vermilion-dark: #C73E27;
+  --ed-vermilion-tint: #FDF2EF;
+  --ed-sage: #718577;
+  --ed-sage-tint: #EFF3F0;
+
+  /* 细线边框与极简圆角 */
+  --ed-border: #E0DDD5;
+  --ed-border-strong: #C9C5BA;
+  --ed-rule: #202320;
+  --ed-radius-sm: 2px;
+  --ed-radius-md: 4px;
+
+  /* 排版与容器 */
+  --ed-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ed-font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --ed-max-width: 1220px;
+  --ed-gutter: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ed-gutter: 28px;
+  }
+}

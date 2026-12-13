@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import EditorialHeader from '../components/EditorialHeader.astro';
+import EditorialFooter from '../components/EditorialFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://nicetizi.mom').toString();
+
+const baseSchemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '好梯子',
+    url: 'https://nicetizi.mom',
+    logo: 'https://nicetizi.mom/favicon.svg',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '好梯子',
+    url: 'https://nicetizi.mom',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://nicetizi.mom/search/?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonicalUrl,
+    inLanguage: 'zh-CN',
+  },
+];
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="好梯子 RSS 订阅" href="/rss.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="好梯子" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {allSchemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body>
+    <EditorialHeader />
+    <main>
+      <slot />
+    </main>
+    <EditorialFooter />
+  </body>
+</html>

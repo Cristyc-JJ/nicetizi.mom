@@ -1,0 +1,16 @@
+当前文章 URL,当前文章标题,上一项目对应文章 URL,上一项目对应标题,主题相似度,标题相似度,正文重复情况,重复段落,差异化方向,处理结果
+/knowledge/tizi-recommend/pre-purchase-checklist/,梯子购买之前应该检查哪些信息？购前资料核验清单,/knowledge/selection/paid-tizi-precautions/,付费梯子选购注意事项：付款周期、退款政策与账号安全规范,中（同属购前提醒）,低（0% 标题重合）,0% 文本重复,无,聚焦 6 项可核验清单与结算页实操核查,全新重写上线
+/knowledge/tizi-recommend/verify-before-buying/,买梯子前必查的公开资料与风险信号：如何避开不透明服务,/knowledge/selection/beginner-tizi-guide/,新手如何选择梯子：从零购买、订阅导入到首次连接实操,低,低,0% 文本重复,无,对比高风险营销话术与正面透明特征表,全新重写上线
+/knowledge/tizi-recommend/multi-device-limits/,多设备同时使用前需要检查哪些套餐限制？并发数与 IP 规则详解,无直接对应专题,—,低,0%,0% 文本重复,无,新增多端并发设备数与公网 IP 冲突专题,全新原创上线
+/knowledge/plans-lines/why-not-only-monthly-fee/,梯子套餐价格为什么不能只看月费？拆解隐藏影响因素,/knowledge/selection/cheap-vs-premium-tizi/,便宜梯子与高端梯子的区别：成本结构、倍率陷阱与适用人群,中,低,0% 文本重复,无,从周期折算错觉、倍率乘数与浪费率切入,全新重写上线
+/knowledge/plans-lines/how-to-calc-cost-per-gb/,每 GB 流量成本应该如何计算？附 12 家收录品牌实测算例,/knowledge/airport/cost-per-gb/,如何计算每 GB 实际成本：结合倍率、月付门槛与真实消耗核算,中（同属单价核算）,低,0% 文本重复,无,直接结合本站 12 家品牌公开月付标价做实算表,全新重写上线
+/knowledge/plans-lines/multiplier-impact-analysis/,不同流量倍率对实际使用有什么影响？从网页浏览到 4K 观影实测推算,/knowledge/airport/traffic-multiplier/,流量倍率是什么：1x、2x 与 5x 倍率对实际可用流量的影响,中,低,0% 文本重复,无,按四类场景定量对比 1x/2x/5x 扣流及策略组影响,全新重写上线
+/knowledge/plans-lines/read-plan-traffic-and-multiplier/,如何阅读机场套餐中的流量和倍率说明？新手看懂商店页的 4 个细节,/knowledge/airport/what-is-airport/,机场是什么：代理订阅服务的技术原理与节点分发机制解析,低,低,0% 文本重复,无,拆解商店页重置周期、结转、节点后缀与端口上限,全新原创上线
+/knowledge/plans-lines/choose-billing-cycle/,如何选择适合自己的付款周期？月付、季付、年付与不限时决策树,/knowledge/airport/monthly-vs-annual/,月付与年付如何选择：资金风险控制、试错周期与续费策略,中,低,0% 文本重复,无,四象限人群决策矩阵与两年/三年长周期风险分析,全新重写上线
+/knowledge/plans-lines/long-term-suitability/,如何判断一个套餐是否适合长期使用？一个月付周期的 5 项实测指标,/knowledge/selection/stable-tizi-guide/,稳定梯子判断方法：如何识别真专线、多线冗余与低超售服务,中,低,0% 文本重复,无,围绕 30 天月付试用期内 5 项实测观察指标展开,全新重写上线
+/knowledge/network/how-to-verify-line-claims/,如何区分线路宣传与实际可核实资料？看懂官网描述的虚实边界,/knowledge/network/what-is-cn2-gia/,CN2 GIA 是什么：电信 59.43 精品路由特征与跨境体验解析,低,低,0% 文本重复,无,聚焦官网宣传修辞与用户可自行验证线索的边界,全新原创上线
+/knowledge/network/compare-iplc-iepl-bgp/,IPLC、IEPL 与 BGP 应该从哪些方面比较？四维选型对照框架,/knowledge/network/iplc-vs-iepl/,IPLC 与 IEPL 的区别：国际内网专线架构、传输层级与选型分析,中,低,0% 文本重复,无,从国内入口、跨境链路、预算与代表品牌四维对比,全新重写上线
+/knowledge/clients/mobile-vs-desktop-tizi/,手机与电脑使用梯子有哪些区别？系统权限、分流与网络环境对比,/knowledge/selection/desktop-vs-mobile-tizi/,电脑梯子与手机梯子的区别：协议选择、TUN 模式与多端并发,中,低,0% 文本重复,无,以对比表解析系统权限、切网频率与月流量特点,全新重写上线
+/knowledge/clients/clash-config-vs-subscription/,Clash 配置文件与订阅地址有什么区别？新手理清导入与更新逻辑,/knowledge/clients/mihomo-core-guide/,Mihomo 内核使用说明：配置结构、策略组、规则集与 DNS 机制,低,低,0% 文本重复,无,厘清远程 URL、YAML 配置与覆写脚本三层关系,全新原创上线
+/knowledge/troubleshooting/subscription-expired-vs-failed/,梯子订阅过期、失效和连接失败的区别：3 分钟精准定位故障原因,/knowledge/troubleshooting/subscription-update-failed/,订阅更新失败排查：UA 拦截、代理死锁与链接有效期核对,中,低,0% 文本重复,无,用状态对照表区分过期、URL 失效与连接失败三类故障,全新重写上线
+/knowledge/troubleshooting/evening-slowdown-diagnosis/,晚高峰速度下降应该如何排查？本地宽带、协议 QoS 与节点负载定位,/knowledge/network/peak-hour-slowdown/,晚高峰速度下降的原因：20:00–23:00 国际出口拥堵与应对策略,中,低,0% 文本重复,无,聚焦 5G 热点对照、避开首节点与 UDP/TCP 切换实操,全新重写上线

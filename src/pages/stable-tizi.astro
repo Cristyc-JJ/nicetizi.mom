@@ -1,0 +1,42 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BrandIndexList from '../components/BrandIndexList.astro';
+import PlanComparisonTable from '../components/PlanComparisonTable.astro';
+import { BRANDS } from '../data/brands';
+
+const stableBrands = BRANDS.filter((b) => b.categories.includes('stable'));
+---
+
+<BaseLayout
+  title="2026–2027 稳定梯子推荐：IPLC/IEPL 专线与多入口冗余指南｜好梯子"
+  description="稳定梯子推荐专题：筛选具备 IPLC/IEPL 专线、多地 BGP 入口或双入口冗余的收录品牌，并说明晚高峰可用性核对方法。"
+  canonicalPath="/stable-tizi/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '稳定梯子推荐' }]} />
+      <span class="ed-kicker">STABILITY & REDUNDANCY</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        2026–2027 稳定梯子推荐：长期使用核对维度
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:18px;">
+        长期稳定性取决于跨境是否走 IPLC/IEPL 专线、前端是否具备三网 BGP 入口冗余、以及流量倍率是否保持 1x 透明。
+      </p>
+      <div class="ed-callout">
+        <strong>实测建议：</strong>不同宽带运营商晚高峰路由表现差异较大，首次购买请选月付档实测 20:00–23:00 时段表现。
+        <a href="/knowledge/plans-lines/long-term-suitability/">如何判断套餐是否适合长期使用？ →</a>
+      </div>
+    </div>
+  </section>
+
+  <BrandIndexList brands={stableBrands} title="专线与冗余架构收录品牌" kicker="STABLE CANDIDATES" />
+
+  <section class="ed-section">
+    <div class="ed-container">
+      <h2 class="ed-section-title" style="margin-bottom:14px;">稳定梯子月付起步资料对比</h2>
+      <PlanComparisonTable brands={stableBrands} showAllPlans={false} />
+    </div>
+  </section>
+</BaseLayout>

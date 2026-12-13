@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站搜索：品牌档案、套餐价格与购买指南｜好梯子"
+  description="使用好梯子全站搜索功能快速检索 12 家品牌档案、套餐价格、选购指南与网络排错文章。"
+  canonicalPath="/search/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '全站搜索' }]} />
+      <span class="ed-kicker">SITE SEARCH · PAGEFIND</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">好梯子全站搜索</h1>
+      <p class="ed-section-desc" style="margin-bottom:20px;">
+        输入品牌名称（如边缘节点、极连云、光年梯）、线路类型（IPLC、IEPL、BGP）或排错关键词即可检索。
+      </p>
+
+      <div class="ed-card">
+        <div id="search"></div>
+      </div>
+    </div>
+  </section>
+
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof PagefindUI !== 'undefined') {
+        new PagefindUI({ element: '#search', showSubResults: true });
+      }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,313 @@
+/* V2.0 首页编辑部布局样式 */
+.ed-hero {
+  padding-block: 34px 38px;
+  border-bottom: 1px solid var(--ed-border-strong);
+  background: var(--ed-bg);
+}
+
+.ed-hero-intro {
+  max-width: 920px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ed-hero-h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  line-height: 1.24;
+  color: var(--ed-ink);
+}
+
+.ed-hero-lead {
+  margin: 0 auto 22px;
+  font-size: 0.98rem;
+  color: var(--ed-muted);
+  max-width: 78ch;
+  line-height: 1.8;
+}
+
+.ed-hero-lead strong {
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+
+.ed-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* 首屏底部 12 家品牌速览条（暖白细线卡片） */
+.ed-hero-strip {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .ed-hero-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ed-hero-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ed-hero-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.ed-hero-mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-sm);
+  padding: 10px 11px;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.ed-hero-mini:hover {
+  border-color: var(--ed-ink);
+}
+
+.ed-hero-mini.is-featured {
+  border-color: var(--ed-vermilion);
+  border-top: 2px solid var(--ed-vermilion);
+  background: var(--ed-vermilion-tint);
+}
+
+/* 4 列快速选购场景 */
+.ed-decision-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .ed-decision-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .ed-decision-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ed-decision-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border-strong);
+  border-top: 2px solid var(--ed-sage);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-decision-card.is-featured {
+  border-top: 3px solid var(--ed-vermilion);
+  background: var(--ed-surface);
+}
+
+/* AI 工具与 Logo 矩阵 */
+.ed-ai-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .ed-ai-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ed-ai-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ed-ai-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ed-ai-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 唯一主推品牌编辑专题 */
+.ed-featured-box {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border-strong);
+  border-top: 3px solid var(--ed-vermilion);
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .ed-featured-box {
+    padding: 32px;
+  }
+}
+
+.ed-featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .ed-featured-grid {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 36px;
+  }
+}
+
+.ed-featured-specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  border-top: 1px solid var(--ed-border);
+  padding-top: 16px;
+}
+
+@media (min-width: 560px) {
+  .ed-featured-specs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ed-spec-item {
+  background: var(--ed-surface-alt);
+  border: 1px solid var(--ed-border);
+  padding: 12px 14px;
+}
+
+.ed-spec-label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ed-muted);
+  margin-bottom: 4px;
+}
+
+.ed-spec-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ed-ink);
+}
+
+/* 11 家品牌索引式列表 */
+.ed-brand-index {
+  background: var(--ed-surface);
+  border-top: 2px solid var(--ed-ink);
+  border-bottom: 1px solid var(--ed-border-strong);
+}
+
+.ed-brand-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--ed-border);
+  align-items: center;
+}
+
+.ed-brand-row:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 860px) {
+  .ed-brand-row {
+    grid-template-columns: 200px 1fr 260px;
+    gap: 24px;
+    padding: 18px 22px;
+  }
+}
+
+.ed-brand-row-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ed-brand-num {
+  font-family: var(--ed-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ed-muted);
+  width: 24px;
+}
+
+/* 六步选购路径 */
+.ed-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .ed-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ed-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ed-step-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-step-num {
+  font-family: var(--ed-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ed-vermilion);
+  margin-bottom: 6px;
+}
+
+/* 杂志文章索引列表 */
+.ed-article-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .ed-article-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ed-article-item {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

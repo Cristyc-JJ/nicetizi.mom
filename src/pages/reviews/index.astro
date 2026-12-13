@@ -1,0 +1,28 @@
+---
+import '../../styles/pages/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandIndexList from '../../components/BrandIndexList.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="深度评测汇总：12 家梯子品牌客观档案｜好梯子"
+  description="汇总 12 家收录梯子品牌的客观档案与评测综述，不虚构主观跑分与测试排名。"
+  canonicalPath="/reviews/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '深度评测' }]} />
+      <span class="ed-kicker">INDEPENDENT BRAND REVIEWS</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        12 家梯子品牌客观档案与评测综述
+      </h1>
+      <p class="ed-section-desc">
+        好梯子不虚构主观测速得分。每篇品牌档案均围绕服务形态、套餐周期、已核验线路、客户端支持与购买前核对事项独立撰写。
+      </p>
+    </div>
+  </section>
+
+  <BrandIndexList brands={BRANDS} showHeader={false} />
+</BaseLayout>

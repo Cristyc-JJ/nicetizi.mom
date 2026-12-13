@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="服务条款｜好梯子"
+  description="好梯子（nicetizi.mom）网站使用条款与内容授权说明。"
+  canonicalPath="/terms/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '服务条款' }]} />
+      <span class="ed-kicker">TERMS OF SERVICE</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:14px;">服务条款</h1>
+      <div class="ed-card" style="max-width:780px;line-height:1.8;">
+        <p>访问与使用好梯子（nicetizi.mom）即表示你同意以下条款：本站仅提供网络服务资料整理、技术知识普及与选购参考，不直接销售或运营任何网络代理节点。</p>
+        <p>所有第三方品牌的价格、流量配额与服务可用性以各品牌官网实时结算页面为准。用户在任何第三方平台下单前，应自行阅读并评估其退款政策与服务协议。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

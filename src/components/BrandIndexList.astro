@@ -1,0 +1,148 @@
+---
+import type { BrandRecord } from '../data/brands';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  brands: BrandRecord[];
+  title?: string;
+  kicker?: string;
+  showHeader?: boolean;
+  layout?: 'grid' | 'list';
+}
+
+const {
+  brands,
+  title = '其余 11 家收录品牌档案（02–12）',
+  kicker = 'BRAND ARCHIVE · 02–12',
+  showHeader = true,
+  layout = 'grid',
+} = Astro.props;
+---
+
+<section class="ed-section">
+  <div class="ed-container">
+    {
+      showHeader && (
+        <div class="ed-section-head">
+          <div>
+            <span class="ed-kicker">{kicker}</span>
+            <h2 class="ed-section-title">{title}</h2>
+            <p class="ed-section-desc">
+              按既定收录顺序展示，仅边缘节点带有唯一主推标记，展示顺序不构成性能排名。
+            </p>
+          </div>
+          <a class="ed-btn ed-btn-outline ed-btn-sm" href="/brands/">浏览全部 12 家档案</a>
+        </div>
+      )
+    }
+
+    {
+      layout === 'grid' ? (
+        <div class="ed-grid-3">
+          {brands.map((b) => (
+            <article
+              class="ed-card"
+              style={`display:flex;flex-direction:column;${b.featured ? 'border-top:3px solid var(--ed-vermilion);' : ''}`}
+            >
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                  <BrandLogo src={b.logoPath} alt={b.logoAlt} size={40} featured={b.featured} />
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span style="font-family:var(--ed-font-mono);font-size:0.74rem;color:var(--ed-muted);">
+                        #{String(b.order).padStart(2, '0')}
+                      </span>
+                      <h3 style="margin:0;font-size:1.05rem;">
+                        <a href={`/brands/${b.slug}/`}>{b.name}</a>
+                      </h3>
+                      {b.featured && <span class="ed-tag ed-tag-vermilion">主推</span>}
+                    </div>
+                    <div style="font-size:0.78rem;color:var(--ed-muted);margin-top:2px;">
+                      {b.lineArchitecture}
+                    </div>
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <strong style="font-size:0.9rem;color:var(--ed-vermilion-dark);">{b.startingMonthly}</strong>
+                </div>
+              </div>
+
+              <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ed-muted);line-height:1.65;flex:1;">
+                {b.summary}
+              </p>
+
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                {b.protocols.map((p) => (
+                  <span class="ed-tag">{p}</span>
+                ))}
+                <span class="ed-tag ed-tag-sage">{b.multiplier.includes('1x') ? '1x 倍率' : '倍率见官网'}</span>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+                <a class="ed-btn ed-btn-outline ed-btn-sm" href={`/brands/${b.slug}/`}>
+                  详情档案
+                </a>
+                <a
+                  class={`ed-btn ed-btn-sm ${b.featured ? 'ed-btn-primary' : 'ed-btn-ink'}`}
+                  href={b.registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  官方注册 ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="ed-brand-index">
+          {brands.map((b) => (
+            <div class="ed-brand-row">
+              <div class="ed-brand-row-id">
+                <span class="ed-brand-num">{String(b.order).padStart(2, '0')}</span>
+                <BrandLogo src={b.logoPath} alt={b.logoAlt} size={36} featured={b.featured} />
+                <div>
+                  <a href={`/brands/${b.slug}/`} style="font-weight:700;font-size:1.02rem;color:var(--ed-ink);">
+                    {b.name}
+                  </a>
+                  {b.featured && (
+                    <span class="ed-tag ed-tag-vermilion" style="margin-left:6px;font-size:0.68rem;">
+                      唯一主推
+                    </span>
+                  )}
+                  <div style="font-size:0.76rem;color:var(--ed-muted);">{b.lineArchitecture}</div>
+                </div>
+              </div>
+
+              <div style="font-size:0.86rem;color:var(--ed-muted);line-height:1.65;">
+                {b.summary}
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+                <div style="font-size:0.86rem;font-weight:700;color:var(--ed-ink);">
+                  {b.startingMonthly}
+                  <span style="font-weight:400;color:var(--ed-muted);font-size:0.78rem;">
+                    {' '}· {b.protocols.join('/')}
+                  </span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="ed-btn ed-btn-outline ed-btn-sm" href={`/brands/${b.slug}/`}>
+                    详情档案
+                  </a>
+                  <a
+                    class="ed-btn ed-btn-ink ed-btn-sm"
+                    href={b.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    官方注册 ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

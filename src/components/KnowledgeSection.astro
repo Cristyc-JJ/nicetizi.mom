@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EditorialArticleList from './EditorialArticleList.astro';
+
+interface Props {
+  articles: CollectionEntry<'knowledge'>[];
+  totalCount: number;
+}
+
+const { articles, totalCount } = Astro.props;
+---
+
+<section class="ed-section">
+  <div class="ed-container">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker">EDITORIAL KNOWLEDGE BASE</span>
+        <h2 class="ed-section-title">选购决策、套餐核算与技术知识专题</h2>
+        <p class="ed-section-desc">
+          聚焦购买前资料核验、每 GB 成本核算、多设备限制与实际故障排查，拒绝空泛模板说明。
+        </p>
+      </div>
+      <a class="ed-btn ed-btn-outline ed-btn-sm" href="/knowledge/">浏览全部 {totalCount} 篇专题</a>
+    </div>
+
+    <EditorialArticleList articles={articles} />
+  </div>
+</section>

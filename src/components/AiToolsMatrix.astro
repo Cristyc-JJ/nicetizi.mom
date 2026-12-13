@@ -1,0 +1,64 @@
+---
+import { AI_TOOLS } from '../data/ai-tools';
+---
+
+<section class="ed-section" id="ai-tools-matrix">
+  <div class="ed-container">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker">AI TOOLS & NETWORK MATRIX</span>
+        <h2 class="ed-section-title">AI 软件工具图鉴与网络解锁地区矩阵</h2>
+        <p class="ed-section-desc">
+          汇总 12 款主流海外 AI 软件（对话大模型、AI 编程与多模态生成），标明推荐节点地区与桌面端 TUN 接入要点。
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="ed-btn ed-btn-outline ed-btn-sm" href="/ai-network/">AI 网络使用专题</a>
+        <a class="ed-btn ed-btn-primary ed-btn-sm" href="/brands/bianyuanjiedian/">AI 推荐：边缘节点 →</a>
+      </div>
+    </div>
+
+    <div class="ed-ai-grid">
+      {
+        AI_TOOLS.map((tool) => (
+          <article class="ed-ai-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <img
+                  src={tool.logoPath}
+                  alt={`${tool.name} Logo`}
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                  style="width:36px;height:36px;border-radius:4px;flex-shrink:0;object-fit:contain;"
+                />
+                <div style="min-width:0;">
+                  <h3 style="margin:0;font-size:1rem;">
+                    <a
+                      href={tool.officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="color:var(--ed-ink);"
+                    >
+                      {tool.name} ↗
+                    </a>
+                  </h3>
+                  <div style="font-size:0.74rem;color:var(--ed-muted);">{tool.vendor}</div>
+                </div>
+              </div>
+              <span class="ed-tag ed-tag-sage" style="flex-shrink:0;">{tool.category}</span>
+            </div>
+
+            <div style="font-size:0.78rem;font-weight:700;color:var(--ed-vermilion-dark);margin-bottom:6px;">
+              推荐地区：{tool.recommendedRegion}
+            </div>
+            <p style="margin:0;font-size:0.82rem;color:var(--ed-muted);line-height:1.6;">
+              {tool.networkNote}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

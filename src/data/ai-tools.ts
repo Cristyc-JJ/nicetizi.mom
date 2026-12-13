@@ -1,0 +1,133 @@
+export interface AiToolItem {
+  slug: string;
+  name: string;
+  vendor: string;
+  category: '对话与搜索' | 'AI 编程开发' | '图像视频音频';
+  logoPath: string;
+  officialUrl: string;
+  recommendedRegion: string;
+  networkNote: string;
+}
+
+export const AI_TOOLS: AiToolItem[] = [
+  {
+    slug: 'chatgpt',
+    name: 'ChatGPT',
+    vendor: 'OpenAI',
+    category: '对话与搜索',
+    logoPath: '/images/ai/chatgpt.png',
+    officialUrl: 'https://chatgpt.com/',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: '避开香港节点，桌面客户端建议开启 TUN 模式并固定单一国家 IP。',
+  },
+  {
+    slug: 'claude',
+    name: 'Claude',
+    vendor: 'Anthropic',
+    category: '对话与搜索',
+    logoPath: '/images/ai/claude.svg',
+    officialUrl: 'https://claude.ai/',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: '对共享 IP 纯净度要求极高，切勿频繁跨国切换或使用免费公共节点。',
+  },
+  {
+    slug: 'gemini',
+    name: 'Gemini',
+    vendor: 'Google',
+    category: '对话与搜索',
+    logoPath: '/images/ai/gemini.svg',
+    officialUrl: 'https://gemini.google.com/',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: '需避开受限地区并确保 Google 账号地区归属一致。',
+  },
+  {
+    slug: 'grok',
+    name: 'Grok',
+    vendor: 'xAI',
+    category: '对话与搜索',
+    logoPath: '/images/ai/grok.svg',
+    officialUrl: 'https://grok.com/',
+    recommendedRegion: '美国 / 日本',
+    networkNote: '跟随 X (Twitter) 代理规则，建议使用稳定美/日专线节点。',
+  },
+  {
+    slug: 'perplexity',
+    name: 'Perplexity',
+    vendor: 'Perplexity AI',
+    category: '对话与搜索',
+    logoPath: '/images/ai/perplexity.svg',
+    officialUrl: 'https://www.perplexity.ai/',
+    recommendedRegion: '美国 / 新加坡 / 日本',
+    networkNote: '支持常规规则分流，保持低延迟以提升实时联网检索响应。',
+  },
+  {
+    slug: 'notebooklm',
+    name: 'NotebookLM',
+    vendor: 'Google Labs',
+    category: '对话与搜索',
+    logoPath: '/images/ai/notebooklm.svg',
+    officialUrl: 'https://notebooklm.google.com/',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: '上传大型 PDF 与生成音频概览需稳定连接，建议 1x 倍率专线。',
+  },
+  {
+    slug: 'cursor',
+    name: 'Cursor',
+    vendor: 'Anysphere',
+    category: 'AI 编程开发',
+    logoPath: '/images/ai/cursor.svg',
+    officialUrl: 'https://www.cursor.com/',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: '桌面 IDE 必须开启 Clash Verge Rev / v2rayN 的 TUN 虚拟网卡模式。',
+  },
+  {
+    slug: 'copilot',
+    name: 'GitHub Copilot',
+    vendor: 'GitHub',
+    category: 'AI 编程开发',
+    logoPath: '/images/ai/copilot.svg',
+    officialUrl: 'https://github.com/features/copilot',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: 'VS Code / JetBrains 插件需确保编辑器代理或系统 TUN 生效。',
+  },
+  {
+    slug: 'midjourney',
+    name: 'Midjourney',
+    vendor: 'Midjourney',
+    category: '图像视频音频',
+    logoPath: '/images/ai/midjourney.png',
+    officialUrl: 'https://www.midjourney.com/',
+    recommendedRegion: '美国 / 日本 / 新加坡',
+    networkNote: 'Web 版与 Discord 端生成大图频繁加载资源，优先 1x 倍率节点。',
+  },
+  {
+    slug: 'runway',
+    name: 'Runway',
+    vendor: 'RunwayML',
+    category: '图像视频音频',
+    logoPath: '/images/ai/runway.png',
+    officialUrl: 'https://runwayml.com/',
+    recommendedRegion: '美国 / 日本',
+    networkNote: '视频上传与成片预览带宽需求较大，建议使用 IPLC/IEPL 专线。',
+  },
+  {
+    slug: 'suno',
+    name: 'Suno',
+    vendor: 'Suno AI',
+    category: '图像视频音频',
+    logoPath: '/images/ai/suno.png',
+    officialUrl: 'https://suno.com/',
+    recommendedRegion: '美国 / 新加坡 / 日本',
+    networkNote: '在线音频流试听与下载走规则代理，注意开启稳定连接。',
+  },
+  {
+    slug: 'elevenlabs',
+    name: 'ElevenLabs',
+    vendor: 'ElevenLabs',
+    category: '图像视频音频',
+    logoPath: '/images/ai/elevenlabs.svg',
+    officialUrl: 'https://elevenlabs.io/',
+    recommendedRegion: '美国 / 欧洲 / 日本',
+    networkNote: '语音合成与 API 调用需低丢包网络，避免节点频繁切换触发校验。',
+  },
+];

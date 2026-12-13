@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="更新记录｜好梯子"
+  description="好梯子（nicetizi.mom）网站版本演进、Site DNA 重构与内容更新日志。"
+  canonicalPath="/changelog/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '更新记录' }]} />
+      <span class="ed-kicker">CHANGELOG</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:14px;">全站更新记录</h1>
+      <div class="ed-card" style="max-width:780px;line-height:1.8;">
+        <h2 style="margin:0 0 8px;font-size:1.15rem;">2026-12-13 · V2.0 现代编辑部重构版</h2>
+        <ul style="margin:0;padding-left:18px;">
+          <li>彻底重构全站 Site DNA：采用暖白纸感（<code>#F6F5F0</code>）、墨黑（<code>#202320</code>）与朱红橙（<code>#E45138</code>）杂志编辑部视觉体系。</li>
+          <li>重写首页结构：单层编辑式导航、双栏非对称 Hero（含原创网络拓扑 SVG）、边缘节点唯一主推专题、02–12 品牌索引列表、六步选购路径与分周期套餐对比表。</li>
+          <li>完成跨站内容去重核验，全面重写知识库文章并新增六大站点规范与信息披露页面。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

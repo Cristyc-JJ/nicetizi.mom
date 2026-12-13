@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="内容纠错｜好梯子"
+  description="好梯子（nicetizi.mom）资料核验与价格纠错说明。"
+  canonicalPath="/corrections/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '内容纠错' }]} />
+      <span class="ed-kicker">CORRECTIONS</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:14px;">内容纠错与资料更新机制</h1>
+      <div class="ed-card" style="max-width:780px;line-height:1.8;">
+        <p>梯子服务商的套餐定价、流量配额、倍率规则与节点地区可能随时调整。本站所有品牌数据统一托管于中心数据层，并标注最近核验日期（2026-12-13）。</p>
+        <p>如发现某品牌新增了季付/年付明细、修改了起步月付价格或变更了支持协议，欢迎对照对应品牌官网实时页面提交核对，我们将在核实后同步更新全站档案与套餐账本。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

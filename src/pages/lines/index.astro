@@ -1,0 +1,43 @@
+---
+import '../../styles/pages/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandIndexList from '../../components/BrandIndexList.astro';
+import { BRANDS } from '../../data/brands';
+
+const lineBrands = BRANDS.filter((b) => b.categories.includes('iplc'));
+---
+
+<BaseLayout
+  title="梯子线路知识百科：IPLC、IEPL 与 BGP 比较维度｜好梯子"
+  description="解析如何区分宣传用语与可核实的线路资料，从传输路径、入口冗余与倍率规则三个层面比较 IPLC、IEPL 与 BGP 中转。"
+  canonicalPath="/lines/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '线路知识' }]} />
+      <span class="ed-kicker">LINE ARCHITECTURE & VERIFICATION</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        梯子线路知识与宣传资料甄别
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:24px;">
+        购买前不要只看「专线」「高速」等宣传词，而应学会从跨境通道类型、国内三网入口以及节点倍率三个可核验维度做对比。
+      </p>
+
+      <div class="ed-grid-2">
+        <a class="ed-card" href="/knowledge/network/how-to-verify-line-claims/">
+          <span class="ed-tag ed-tag-vermilion">资料甄别</span>
+          <h2 style="margin:8px 0 6px;font-size:1.08rem;">如何区分线路宣传与实际可核实资料？</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ed-muted);">拆解机场官网常见宣传话术与用户实际可验证的技术线索。</p>
+        </a>
+        <a class="ed-card" href="/knowledge/network/compare-iplc-iepl-bgp/">
+          <span class="ed-tag ed-tag-sage">架构比较</span>
+          <h2 style="margin:8px 0 6px;font-size:1.08rem;">IPLC、IEPL 与 BGP 应该从哪些方面比较？</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ed-muted);">从国内入口、跨境链路、抗波动能力与适用预算四个维度横向对照。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <BrandIndexList brands={lineBrands} title="采用 IPLC / IEPL 专线架构的收录品牌" kicker="DEDICATED LINE BRANDS" />
+</BaseLayout>

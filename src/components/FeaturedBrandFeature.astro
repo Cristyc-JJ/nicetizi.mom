@@ -1,0 +1,79 @@
+---
+import type { BrandRecord } from '../data/brands';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+---
+
+<section class="ed-section">
+  <div class="ed-container">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker">FEATURED BRAND DOSSIER · 01</span>
+        <h2 class="ed-section-title">唯一主推品牌专题：{brand.name}</h2>
+      </div>
+      <a class="ed-btn ed-btn-outline ed-btn-sm" href={`/brands/${brand.slug}/`}>查看完整档案</a>
+    </div>
+
+    <div class="ed-featured-box">
+      <div class="ed-featured-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <BrandLogo src={brand.logoPath} alt={brand.logoAlt} size={56} featured={true} />
+            <div>
+              <span class="ed-tag ed-tag-vermilion">全站唯一主推</span>
+              <h3 style="margin:6px 0 2px;font-size:1.45rem;">
+                {brand.name}{brand.alias ? `（${brand.alias}）` : ''}
+              </h3>
+              <div style="font-size:0.84rem;color:var(--ed-muted);">{brand.lineArchitecture}</div>
+            </div>
+          </div>
+
+          <p style="margin:0 0 18px;font-size:0.94rem;color:var(--ed-ink);line-height:1.75;">
+            {brand.summary}
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="ed-btn ed-btn-ink" href={`/brands/${brand.slug}/`}>查看完整品牌档案</a>
+            <a
+              class="ed-btn ed-btn-primary"
+              href={brand.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              官方注册入口 ↗
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="ed-featured-specs" style="border-top:none;padding-top:0;">
+            <div class="ed-spec-item">
+              <span class="ed-spec-label">已核实线路架构</span>
+              <span class="ed-spec-val">{brand.lineArchitecture}</span>
+            </div>
+            <div class="ed-spec-item">
+              <span class="ed-spec-label">流量倍率与设备限制</span>
+              <span class="ed-spec-val">1x 统一倍率 · {brand.deviceLimit}</span>
+            </div>
+            <div class="ed-spec-item">
+              <span class="ed-spec-label">已核实套餐起步</span>
+              <span class="ed-spec-val">{brand.startingMonthly}（120GB/月）· 年付 ¥89 · 200GB 不限时 ¥168</span>
+            </div>
+            <div class="ed-spec-item">
+              <span class="ed-spec-label">客户端兼容</span>
+              <span class="ed-spec-val">{brand.supportedClients.join('、')}</span>
+            </div>
+          </div>
+          <p style="margin:12px 0 0;font-size:0.8rem;color:var(--ed-muted);">
+            核验说明：{brand.unverifiedNotes}（核验日期：{brand.verifiedDate}）
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

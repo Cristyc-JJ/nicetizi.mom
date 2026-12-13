@@ -1,0 +1,40 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import AiToolsMatrix from '../components/AiToolsMatrix.astro';
+---
+
+<BaseLayout
+  title="AI 网络使用专题：ChatGPT、Claude 与 Gemini 节点与客户端配置｜好梯子"
+  description="针对 ChatGPT、Claude、Gemini 等 AI 工具的连接注意事项：地区限制规避、IP 纯净度与桌面端 TUN 模式说明。"
+  canonicalPath="/ai-network/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: 'AI 网络专题' }]} />
+      <span class="ed-kicker">AI SERVICE CONNECTIVITY</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        AI 网络连接专题：ChatGPT、Claude 与 Gemini 使用核对
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:24px;">
+        使用 AI 平台前需重点核对节点地区（避开香港等受限地区）、保持单次会话 IP 相对固定，并在桌面端开启 TUN 模式接管命令行与桌面客户端。
+      </p>
+
+      <div class="ed-card" style="margin-bottom:24px;">
+        <h2 style="margin:0 0 10px;font-size:1.15rem;">AI 场景选型三原则</h2>
+        <ul style="margin:0;padding-left:18px;font-size:0.9rem;line-height:1.8;">
+          <li><strong>地区合规</strong>：优先选择美国、日本或新加坡节点，避开未开放区域（如香港）。</li>
+          <li><strong>节点固定</strong>：避免使用负载均衡策略组频繁跨国切换出口 IP，减少账号风控拦截。</li>
+          <li><strong>桌面接管</strong>：Cursor、Claude Desktop 或终端 API 需开启 Clash Verge Rev / v2rayN 的 TUN 模式。</li>
+        </ul>
+      </div>
+
+      <div class="ed-callout">
+        可优先查阅唯一主推品牌 <a href="/brands/bianyuanjiedian/">边缘节点（200+ 节点 · 全线 IPLC 1x 倍率）</a> 与支持现代协议的 <a href="/brands/guangnianti/">光年梯</a>。
+      </div>
+    </div>
+  </section>
+
+  <AiToolsMatrix />
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import '../../styles/pages/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandIndexList from '../../components/BrandIndexList.astro';
+import { BRANDS } from '../../data/brands';
+import { RANKING_CATEGORIES } from '../../data/rankings';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026–2027 梯子排行榜与 12 家品牌目录',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `https://nicetizi.mom/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2026–2027 梯子排行榜：按场景与架构条件筛选 12 家品牌｜好梯子"
+  description="好梯子梯子排行榜按稳定性、低门槛月付、单位流量成本、IPLC/IEPL 专线、手机端与桌面端六大条件筛选，不虚构主观测速分数。"
+  canonicalPath="/ranking/"
+  jsonLd={itemListSchema}
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '梯子排行榜' }]} />
+      <span class="ed-kicker">MULTI-DIMENSIONAL INDEX</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        2026–2027 梯子排行榜与条件筛选索引
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:24px;">
+        本站不提供虚假百分制打分，而是依据可核验的线路架构、月付门槛、倍率规则与设备兼容性提供分类筛选入口。
+      </p>
+
+      <div class="ed-grid-3">
+        {
+          RANKING_CATEGORIES.map((cat) => (
+            <a class="ed-card" href={`/ranking/${cat.slug}/`} style="text-decoration:none;">
+              <span class="ed-tag ed-tag-sage" style="margin-bottom:8px;">{cat.badge}</span>
+              <h2 style="margin:0 0 6px;font-size:1.08rem;">{cat.title}</h2>
+              <p style="margin:0;font-size:0.85rem;color:var(--ed-muted);">{cat.description}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <BrandIndexList brands={BRANDS} title="全部 12 家收录品牌（01–12）" kicker="FULL DIRECTORY" />
+</BaseLayout>

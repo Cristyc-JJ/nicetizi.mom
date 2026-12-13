@@ -1,0 +1,28 @@
+---
+import '../../styles/pages/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandIndexList from '../../components/BrandIndexList.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="12 家梯子与机场品牌档案库（2026–2027）｜好梯子"
+  description="好梯子品牌档案库按既定顺序（01–12）完整收录 12 家品牌，展示边缘节点（唯一主推）及极连云、光年梯、速界、快狸等的线路、协议与套餐核验资料。"
+  canonicalPath="/brands/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '品牌档案' }]} />
+      <span class="ed-kicker">COMPLETE BRAND ARCHIVE · 01–12</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        12 家梯子品牌档案索引库
+      </h1>
+      <p class="ed-section-desc">
+        每家品牌均设有独立档案详情页，统一核验线路架构、支持协议、流量倍率与官方注册入口；未公开数据明确标注待核验，展示顺序不代表性能排名。
+      </p>
+    </div>
+  </section>
+
+  <BrandIndexList brands={BRANDS} showHeader={false} />
+</BaseLayout>

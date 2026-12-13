@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="梯子故障排查中心：订阅失效、连接失败与晚高峰降速｜好梯子"
+  description="系统排查订阅过期、订阅失效与连接失败的区别，以及晚高峰速度下降的本地与链路诊断步骤。"
+  canonicalPath="/troubleshooting/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '故障排查' }]} />
+      <span class="ed-kicker">DIAGNOSTICS & TROUBLESHOOTING</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        梯子故障诊断与排错手册
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:24px;">
+        遇到无法上网或速度明显下降时，先分清「账号订阅过期」「订阅地址失效」与「节点连接失败」三种状态，再按步骤排查。
+      </p>
+
+      <div class="ed-grid-2">
+        <a class="ed-card" href="/knowledge/troubleshooting/subscription-expired-vs-failed/">
+          <span class="ed-tag ed-tag-vermilion">状态区分</span>
+          <h2 style="margin:8px 0 6px;font-size:1.08rem;">梯子订阅过期、失效和连接失败的区别</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ed-muted);">快速识别报错提示背后的真实原因，避免无效重装软件。</p>
+        </a>
+        <a class="ed-card" href="/knowledge/troubleshooting/evening-slowdown-diagnosis/">
+          <span class="ed-tag ed-tag-sage">降速排查</span>
+          <h2 style="margin:8px 0 6px;font-size:1.08rem;">晚高峰速度下降应该如何排查？</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ed-muted);">利用手机热点交叉测试、协议切换与节点负载分流定位瓶颈。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

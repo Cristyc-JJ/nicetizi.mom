@@ -1,0 +1,41 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FeaturedBrandFeature from '../components/FeaturedBrandFeature.astro';
+import BrandIndexList from '../components/BrandIndexList.astro';
+import PlanComparisonTable from '../components/PlanComparisonTable.astro';
+import { BRANDS } from '../data/brands';
+
+const featuredBrand = BRANDS.find((b) => b.featured)!;
+const otherBrands = BRANDS.filter((b) => !b.featured);
+---
+
+<BaseLayout
+  title="2026–2027 梯子推荐：从线路、倍率到设备适配的选购对比｜好梯子"
+  description="2026–2027 梯子推荐专题：介绍边缘节点（唯一主推）及 12 家收录品牌的核心差异、月付起步价格与购前核对要点。"
+  canonicalPath="/tizi-tuijian/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '梯子推荐' }]} />
+      <span class="ed-kicker">2026–2027 TIZI SELECTION</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        2026–2027 梯子推荐：按线路、预算与设备匹配服务
+      </h1>
+      <p class="ed-section-desc">
+        选择梯子的关键在于核对可查证的基础条件：是否专线或三网优化中转、是否 1x 透明倍率、是否支持开源通用客户端以及是否提供低门槛月付试错。
+      </p>
+    </div>
+  </section>
+
+  <FeaturedBrandFeature brand={featuredBrand} />
+  <BrandIndexList brands={otherBrands} />
+
+  <section class="ed-section">
+    <div class="ed-container">
+      <h2 class="ed-section-title" style="margin-bottom:16px;">12 家品牌起步月付对比</h2>
+      <PlanComparisonTable brands={BRANDS} showAllPlans={false} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+keyword,keyword_group,search_intent,primary_page,target_url,secondary_keywords,page_status,content_status,internal_links
+梯子推荐,核心关键词,综合选购与导航,首页,/,好用的梯子;好用梯子推荐;梯子品牌推荐,planned,planned,/tizi-tuijian/;/ranking/;/brands/
+2026 梯子推荐,核心关键词,年度梯子选购指南,梯子推荐总览,/tizi-tuijian/,2027 梯子推荐;2026–2027 梯子推荐,planned,planned,/;/ranking/;/stable-tizi/
+2027 梯子推荐,核心关键词,年度梯子选购指南,梯子推荐总览,/tizi-tuijian/,2026 梯子推荐;梯子怎么选,planned,planned,/;/ranking/;/value-tizi/
+好用的梯子,核心关键词,筛选可靠梯子服务,梯子推荐总览,/tizi-tuijian/,好用梯子推荐;梯子品牌推荐,planned,planned,/brands/;/clients/
+梯子排行榜,核心关键词,多品牌横向对比,梯子排行榜,/ranking/,梯子品牌推荐;梯子评测,planned,planned,/brands/;/plans/;/stable-tizi/
+梯子评测,核心关键词,品牌深度评估与档案,深度评测中心,/reviews/,梯子品牌评测;独立评测,planned,planned,/brands/;/ranking/
+稳定梯子推荐,稳定性关键词,寻找高可用不断线方案,稳定梯子专题,/stable-tizi/,长期稳定梯子;晚高峰稳定梯子;不容易断线的梯子;适合长期使用的梯子,planned,planned,/lines/;/brands/bianyuanjiedian/;/ranking/
+高速梯子推荐,稳定性关键词,关注带宽与低延迟,稳定梯子专题,/stable-tizi/,低延迟梯子;专线梯子推荐;线路稳定性对比,planned,planned,/lines/;/knowledge/network/peak-hour-slowdown/
+专线梯子推荐,稳定性关键词,了解 IPLC/IEPL 专线服务,线路知识中心,/lines/,IPLC 专线机场;IEPL 专线机场;稳定机场推荐,planned,planned,/stable-tizi/;/knowledge/network/iplc-vs-iepl/
+便宜梯子推荐,价格关键词,寻找低月付入门方案,便宜梯子专题,/cheap-tizi/,低价机场推荐;月付梯子推荐;付费梯子推荐,planned,planned,/plans/;/value-tizi/
+性价比梯子推荐,价格关键词,平衡价格与流量倍率,性价比梯子专题,/value-tizi/,高性价比梯子;每 GB 流量成本;大流量梯子,planned,planned,/plans/;/cheap-tizi/
+梯子价格对比,价格关键词,对比月付年付与按量套餐,套餐价格中心,/plans/,月付梯子推荐;年付梯子推荐;不限时流量梯子;机场套餐价格,planned,planned,/cheap-tizi/;/value-tizi/;/brands/
+手机梯子推荐,设备关键词,iOS/Android 移动端使用,客户端中心,/clients/,iPhone 梯子推荐;安卓梯子推荐;Shadowrocket 梯子,planned,planned,/knowledge/clients/mobile-tizi-guide/;/knowledge/clients/shadowrocket-guide/
+电脑梯子推荐,设备关键词,Windows/macOS 桌面端使用,客户端中心,/clients/,Windows 梯子推荐;Mac 梯子推荐;Clash 梯子推荐,planned,planned,/knowledge/clients/desktop-tizi-guide/;/knowledge/clients/clash-verge-rev-guide/
+Clash Verge Rev,设备关键词,学习 Clash 客户端配置,Clash Verge Rev 教程,/knowledge/clients/clash-verge-rev-guide/,Clash 梯子推荐;sing-box 梯子;v2rayN 梯子,planned,planned,/clients/;/knowledge/clients/sing-box-guide/
+Shadowrocket 梯子,设备关键词,iOS 小火箭订阅导入,Shadowrocket 教程,/knowledge/clients/shadowrocket-guide/,iPhone 梯子推荐;手机梯子推荐,planned,planned,/clients/;/knowledge/clients/mobile-tizi-guide/
+v2rayN 梯子,设备关键词,Windows v2rayN 配置,v2rayN 教程,/knowledge/clients/v2rayn-guide/,Windows 梯子推荐;电脑梯子推荐,planned,planned,/clients/;/knowledge/clients/desktop-tizi-guide/
+sing-box 梯子,设备关键词,sing-box 多平台配置,sing-box 教程,/knowledge/clients/sing-box-guide/,Clash Verge Rev;桌面端客户端,planned,planned,/clients/;/lines/
+机场推荐,机场辅助关键词,按机场品牌档案筛选,品牌档案中心,/brands/,2026 机场推荐;2027 机场推荐;机场排行榜;机场评测;机场品牌对比,planned,planned,/;/ranking/;/plans/
+机场订阅推荐,机场辅助关键词,了解订阅链接与导入流程,知识库,/knowledge/,BGP 中转机场;IPLC 专线机场;IEPL 专线机场,planned,planned,/clients/;/troubleshooting/
+ChatGPT 梯子推荐,AI 与流媒体关键词,稳定连接 AI 服务,AI 网络专题,/ai-network/,Claude 网络连接;Gemini 网络连接;AI 网络使用指南,planned,planned,/knowledge/ai-streaming/chatgpt-network-guide/;/knowledge/ai-streaming/claude-gemini-guide/
+Netflix 梯子推荐,AI 与流媒体关键词,解锁海外流媒体与 4K,流媒体专题,/streaming/,Disney+ 网络连接;YouTube 4K;TikTok 网络连接,planned,planned,/knowledge/ai-streaming/netflix-youtube-4k-guide/;/ai-network/
+IPLC 与 IEPL 区别,技术知识关键词,理解跨境专线原理,IPLC 与 IEPL 区别,/knowledge/network/iplc-vs-iepl/,BGP 中转原理;CN2 GIA;节点倍率;流量计算,planned,planned,/lines/;/knowledge/network/bgp-vs-dedicated/
+订阅更新,技术知识关键词,解决订阅拉取与规则问题,故障排查中心,/troubleshooting/,规则分流;TUN 模式;DNS 设置;网络延迟;丢包与抖动,planned,planned,/knowledge/troubleshooting/subscription-update-failed/;/faq/

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { KNOWLEDGE_CATEGORIES } from '../content.config';
+
+interface Props {
+  articles: CollectionEntry<'knowledge'>[];
+}
+
+const { articles } = Astro.props;
+---
+
+<div class="ed-article-list">
+  {
+    articles.map((post) => {
+      const catMeta = KNOWLEDGE_CATEGORIES.find((c) => c.slug === post.data.category);
+      const slug = post.id.split('/').pop();
+      return (
+        <article class="ed-article-item">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="ed-tag ed-tag-sage">{catMeta?.name ?? post.data.category}</span>
+              <span style="font-size:0.76rem;color:var(--ed-subtle);">核验更新：{post.data.updatedAt}</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:1.08rem;line-height:1.4;">
+              <a href={`/knowledge/${post.data.category}/${slug}/`}>{post.data.title}</a>
+            </h3>
+            <p style="margin:0 0 14px;font-size:0.86rem;color:var(--ed-muted);line-height:1.65;">
+              {post.data.description}
+            </p>
+          </div>
+          <div>
+            <a
+              href={`/knowledge/${post.data.category}/${slug}/`}
+              style="font-size:0.84rem;font-weight:700;color:var(--ed-vermilion);"
+            >
+              阅读全文 →
+            </a>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>

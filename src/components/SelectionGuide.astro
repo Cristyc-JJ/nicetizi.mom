@@ -1,0 +1,75 @@
+---
+const steps = [
+  {
+    num: 'STEP 01',
+    title: '确定使用设备',
+    desc: '先盘点常用终端：手机端（iPhone 需海外商店下载 Shadowrocket，安卓用 Clash Meta/FlClash）或电脑端（Windows/Mac 用 Clash Verge Rev/v2rayN），再确认是否需多端同时在线。',
+    href: '/clients/',
+    linkText: '查看设备与客户端教程',
+  },
+  {
+    num: 'STEP 02',
+    title: '确定月度预算',
+    desc: '常规月付门槛在 ¥15–¥25 区间。首次选购严控首单金额，优先购买 1 个月实测本地宽带兼容性，不建议未测试直接购入多年付套餐。',
+    href: '/cheap-tizi/',
+    linkText: '查看低门槛月付专题',
+  },
+  {
+    num: 'STEP 03',
+    title: '比较流量与计费方式',
+    desc: '区分月付重置、年付包与不限时按量包，并核对节点流量倍率（1x 与 2x/5x 实际可用流量相差数倍），按实付金额折算每 GB 真实成本。',
+    href: '/value-tizi/',
+    linkText: '查看单位成本比较',
+  },
+  {
+    num: 'STEP 04',
+    title: '了解线路与协议',
+    desc: '分清普通公网直连、BGP 三网优化中转与 IPLC/IEPL 跨境专线；如有开发或现代化路由需求，可关注 VLESS、Trojan 与 Hysteria2 协议支持。',
+    href: '/lines/',
+    linkText: '进入线路知识百科',
+  },
+  {
+    num: 'STEP 05',
+    title: '检查客户端兼容性',
+    desc: '确认服务商提供标准 Clash（Mihomo）、Shadowrocket 或 sing-box 通用订阅格式，避免被迫安装无法审计的闭源定制客户端。',
+    href: '/guides/',
+    linkText: '阅读客户端与订阅指南',
+  },
+  {
+    num: 'STEP 06',
+    title: '查看购买前注意事项',
+    desc: '下单前逐项核对退款政策、同时在线设备上限、AI 服务地区限制（避开香港节点）以及独立邮箱密码隔离，降低后续使用纠纷。',
+    href: '/knowledge/tizi-recommend/pre-purchase-checklist/',
+    linkText: '查看购前核验清单',
+  },
+];
+---
+
+<section class="ed-section">
+  <div class="ed-container">
+    <div class="ed-section-head">
+      <div>
+        <span class="ed-kicker">SIX-STEP SELECTION PATH</span>
+        <h2 class="ed-section-title">六步选购路径：从设备到下单前的核对方法</h2>
+      </div>
+      <a class="ed-btn ed-btn-outline ed-btn-sm" href="/guides/">进入完整选购指南</a>
+    </div>
+
+    <div class="ed-steps-grid">
+      {
+        steps.map((s) => (
+          <article class="ed-step-card">
+            <span class="ed-step-num">{s.num}</span>
+            <h3 style="margin:0 0 8px;font-size:1.06rem;">{s.title}</h3>
+            <p style="margin:0 0 14px;font-size:0.86rem;color:var(--ed-muted);line-height:1.68;flex:1;">
+              {s.desc}
+            </p>
+            <a href={s.href} style="font-size:0.84rem;font-weight:700;color:var(--ed-vermilion);">
+              {s.linkText} →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+import { BRANDS } from '../data/brands';
+import BrandLogo from './BrandLogo.astro';
+---
+
+<section class="ed-hero">
+  <div class="ed-container">
+    <div class="ed-hero-intro">
+      <span class="ed-kicker">2026–2027 NETWORK SELECTION GUIDE · 好梯子（NICETIZI.MOM）</span>
+      <h1 class="ed-hero-h1">
+        2026–2027 梯子推荐大全：稳定、高性价比与 AI 解锁好用梯子选购指南
+      </h1>
+      <p class="ed-hero-lead">
+        想在 2026–2027 年找到真正<strong>好用梯子</strong>，不能只看宣传带宽或年付折算低价，而需要从晚高峰<strong>稳定</strong>性、真实每 GB <strong>性价比</strong>、<strong>AI 解锁</strong>（ChatGPT、Claude、Gemini）及流媒体 4K 兼容性逐项核对。好梯子完整收录<strong>边缘节点（唯一主推）</strong>等 12 家梯子与机场品牌档案，系统整理 IPLC / IEPL 专线与 BGP 三网中转架构、月付/年付/不限时套餐价格账本，以及 Windows、macOS、iPhone 与安卓客户端配置教程，帮助你在下单前看清不同服务的实际区别。
+      </p>
+      <div class="ed-hero-actions">
+        <a class="ed-btn ed-btn-primary" href="/tizi-tuijian/">查看 2026–2027 梯子推荐</a>
+        <a class="ed-btn ed-btn-outline" href="/guides/">六步选购方法</a>
+        <a class="ed-btn ed-btn-outline" href="/plans/">套餐价格对比</a>
+        <a class="ed-btn ed-btn-ink" href="/brands/bianyuanjiedian/">唯一主推：边缘节点 →</a>
+      </div>
+    </div>
+
+    <!-- 下方 12 家品牌速览条 -->
+    <div class="ed-hero-strip" aria-label="12 家收录品牌速览">
+      {
+        BRANDS.map((b) => (
+          <a class={`ed-hero-mini ${b.featured ? 'is-featured' : ''}`} href={`/brands/${b.slug}/`}>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <BrandLogo src={b.logoPath} alt={b.logoAlt} size={26} featured={b.featured} />
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <strong style="font-size:0.86rem;color:var(--ed-ink);white-space:nowrap;">{b.name}</strong>
+                  {b.featured && <span class="ed-tag ed-tag-vermilion" style="font-size:0.62rem;padding:0 4px;">主推</span>}
+                </div>
+                <div style="font-size:0.72rem;color:var(--ed-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  {b.lineArchitecture}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;padding-top:6px;border-top:1px solid var(--ed-border);">
+              <span style="font-weight:700;color:var(--ed-vermilion-dark);">{b.startingMonthly}</span>
+              <span style="color:var(--ed-muted);">档案 →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

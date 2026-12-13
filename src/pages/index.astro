@@ -1,0 +1,223 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import FeaturedBrandFeature from '../components/FeaturedBrandFeature.astro';
+import AiToolsMatrix from '../components/AiToolsMatrix.astro';
+import BrandIndexList from '../components/BrandIndexList.astro';
+import SelectionGuide from '../components/SelectionGuide.astro';
+import PlanComparisonTable from '../components/PlanComparisonTable.astro';
+import KnowledgeSection from '../components/KnowledgeSection.astro';
+import { BRANDS } from '../data/brands';
+import { GLOBAL_FAQS } from '../data/faq';
+import { getCollection } from 'astro:content';
+
+const featuredBrand = BRANDS.find((b) => b.featured)!;
+const otherBrands = BRANDS.filter((b) => !b.featured);
+const allArticles = await getCollection('knowledge');
+const featuredArticles = allArticles.slice(0, 6);
+
+const quickScenarios = [
+  {
+    title: '稳定主力与日常办公',
+    badge: '唯一主推',
+    brand: featuredBrand,
+    highlight: '全线 IPLC 专线 · 统一 1x 倍率 · 不限设备',
+    desc: '适合需要晚高峰低抖动、透明计费与多终端并发的长期主力用户。',
+    planInfo: `${featuredBrand.startingMonthly}（120GB/月 · 年付 ¥89）`,
+    isFeatured: true,
+  },
+  {
+    title: '低门槛月付试错',
+    badge: '灵活月付',
+    brand: BRANDS[4],
+    highlight: 'BGP 三网优化中转 + 专线备份 · 不限设备',
+    desc: '适合首次尝试订阅、希望以 ¥15 低月付门槛验证本地宽带的用户。',
+    planInfo: `${BRANDS[4].startingMonthly}（50GB/月 · 250GB ¥35）`,
+    isFeatured: false,
+  },
+  {
+    title: '大流量与按量备用',
+    badge: '全梯度大流量',
+    brand: BRANDS[1],
+    highlight: '全 IPLC 专线 + 多站 BGP · 100GB 至 1TB',
+    desc: '适合高清影音下载、多端共享或需要 600GB 不限时大包的用户。',
+    planInfo: `${BRANDS[1].startingMonthly}（100GB/月 · 600GB 不限时 ¥399）`,
+    isFeatured: false,
+  },
+  {
+    title: '现代协议与极客路由',
+    badge: 'VLESS / Hysteria2',
+    brand: BRANDS[2],
+    highlight: '全程 IPLC 物理专线 · 统一 1x 倍率',
+    desc: '适合搭配 Clash Verge Rev / sing-box 使用现代协议的进阶用户。',
+    planInfo: `${BRANDS[2].startingMonthly}（110GB/月 · 1x 倍率）`,
+    isFeatured: false,
+  },
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '好梯子收录 12 家品牌目录',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `https://nicetizi.mom/brands/${b.slug}/`,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: GLOBAL_FAQS.slice(0, 6).map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="2026–2027 梯子推荐与网络选购杂志｜好梯子"
+  description="好梯子整理 2026–2027 梯子推荐、12 家品牌档案、月付/年付/一次性套餐价格账本、客户端配置与线路知识，帮助你在购买前核对实际区别。"
+  canonicalPath="/"
+  jsonLd={[itemListSchema, faqSchema]}
+>
+  <EditorialHero />
+
+  <!-- 融合 V1 快速选购场景与 V2 编辑部卡片设计 -->
+  <section class="ed-section">
+    <div class="ed-container">
+      <div class="ed-section-head">
+        <div>
+          <span class="ed-kicker">QUICK DECISION SCENARIOS</span>
+          <h2 class="ed-section-title">按使用场景快速定位候选品牌</h2>
+          <p class="ed-section-desc">
+            根据稳定主力、低预算月付、大流量梯度与现代协议四种常见需求匹配（场景分类不代表性能排名）。
+          </p>
+        </div>
+        <a class="ed-btn ed-btn-outline ed-btn-sm" href="/tizi-tuijian/">进入完整推荐指南</a>
+      </div>
+
+      <div class="ed-decision-grid">
+        {
+          quickScenarios.map((item) => (
+            <article class={`ed-decision-card ${item.isFeatured ? 'is-featured' : ''}`}>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+                <span style="font-size:0.82rem;font-weight:700;color:var(--ed-vermilion-dark);">{item.title}</span>
+                <span class={`ed-tag ${item.isFeatured ? 'ed-tag-vermilion' : 'ed-tag-sage'}`}>{item.badge}</span>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <BrandLogo src={item.brand.logoPath} alt={item.brand.logoAlt} size={34} featured={item.isFeatured} />
+                <div>
+                  <h3 style="margin:0;font-size:1.05rem;">{item.brand.name}</h3>
+                  <div style="font-size:0.74rem;color:var(--ed-muted);">{item.brand.lineArchitecture}</div>
+                </div>
+              </div>
+
+              <p style="margin:0 0 6px;font-size:0.82rem;font-weight:600;color:var(--ed-ink);">
+                {item.highlight}
+              </p>
+              <p style="margin:0 0 12px;font-size:0.82rem;color:var(--ed-muted);line-height:1.6;flex:1;">
+                {item.desc}
+              </p>
+
+              <div style="font-size:0.78rem;font-weight:700;padding-top:8px;border-top:1px solid var(--ed-border);margin-bottom:10px;">
+                {item.planInfo}
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="ed-btn ed-btn-outline ed-btn-sm" style="flex:1;" href={`/brands/${item.brand.slug}/`}>
+                  查看档案
+                </a>
+                {item.isFeatured && (
+                  <a
+                    class="ed-btn ed-btn-primary ed-btn-sm"
+                    href={item.brand.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    官网注册 ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <FeaturedBrandFeature brand={featuredBrand} />
+
+  <AiToolsMatrix />
+
+  <BrandIndexList
+    brands={BRANDS}
+    title="12 家收录品牌档案大全（01–12）"
+    kicker="BRAND ARCHIVE · 01–12"
+    layout="grid"
+  />
+
+  <SelectionGuide />
+
+  <section class="ed-section">
+    <div class="ed-container">
+      <div class="ed-section-head">
+        <div>
+          <span class="ed-kicker">PLAN COMPARISON LEDGER</span>
+          <h2 class="ed-section-title">12 家品牌月付起步套餐资料对比表</h2>
+          <p class="ed-section-desc">
+            月付、年付与一次性套餐严格分开列示；未公开精确流量或长周期价格者明确标注「部分待核验」。
+          </p>
+        </div>
+        <a class="ed-btn ed-btn-outline ed-btn-sm" href="/plans/">查看全周期完整账本</a>
+      </div>
+
+      <PlanComparisonTable brands={BRANDS} showAllPlans={false} />
+    </div>
+  </section>
+
+  <KnowledgeSection articles={featuredArticles} totalCount={allArticles.length} />
+
+  <!-- 首页 FAQ 常见问题 -->
+  <section class="ed-section">
+    <div class="ed-container">
+      <div class="ed-section-head">
+        <div>
+          <span class="ed-kicker">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="ed-section-title">梯子选购与使用高频问答</h2>
+        </div>
+        <a class="ed-btn ed-btn-outline ed-btn-sm" href="/faq/">查看全部问答</a>
+      </div>
+
+      <div class="ed-grid-2">
+        {
+          GLOBAL_FAQS.slice(0, 6).map((faq) => (
+            <details class="ed-card" open>
+              <summary style="font-weight:700;cursor:pointer;">{faq.q}</summary>
+              <p style="margin:10px 0 0;font-size:0.88rem;color:var(--ed-muted);line-height:1.7;">
+                {faq.a}
+              </p>
+              {faq.link && (
+                <div style="margin-top:8px;font-size:0.82rem;">
+                  <a href={faq.link.href} style="color:var(--ed-vermilion);font-weight:600;">
+                    {faq.link.label} →
+                  </a>
+                </div>
+              )}
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

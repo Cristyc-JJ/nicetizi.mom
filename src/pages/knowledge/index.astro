@@ -1,0 +1,47 @@
+---
+import '../../styles/pages/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import EditorialArticleList from '../../components/EditorialArticleList.astro';
+import { getCollection } from 'astro:content';
+import { KNOWLEDGE_CATEGORIES } from '../../content.config';
+
+const allPosts = await getCollection('knowledge');
+---
+
+<BaseLayout
+  title="好梯子知识库：选购核验、套餐核算、客户端与故障诊断｜好梯子"
+  description="好梯子知识库专注梯子购买决策、每 GB 成本核算、多设备限制、IPLC/IEPL/BGP 线路比较与实际故障排查。"
+  canonicalPath="/knowledge/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '知识库' }]} />
+      <span class="ed-kicker">EDITORIAL KNOWLEDGE BASE</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        好梯子知识库与购买决策专题（{allPosts.length} 篇）
+      </h1>
+      <p class="ed-section-desc">
+        每篇文章均针对具体购买决策或实操故障独立撰写，拒绝空泛模板说明与虚构测试结论。
+      </p>
+    </div>
+  </section>
+
+  {
+    KNOWLEDGE_CATEGORIES.map((cat) => {
+      const posts = allPosts.filter((p) => p.data.category === cat.slug);
+      if (posts.length === 0) return null;
+      return (
+        <section class="ed-section">
+          <div class="ed-container">
+            <div style="margin-bottom:18px;">
+              <h2 style="margin:0 0 4px;font-size:1.35rem;">{cat.name}</h2>
+              <p style="margin:0;font-size:0.88rem;color:var(--ed-muted);">{cat.desc}</p>
+            </div>
+            <EditorialArticleList articles={posts} />
+          </div>
+        </section>
+      );
+    })
+  }
+</BaseLayout>

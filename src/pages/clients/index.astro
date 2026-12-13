@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { CLIENTS } from '../../data/clients';
+---
+
+<BaseLayout
+  title="客户端教程中心：手机梯子与电脑梯子配置指南｜好梯子"
+  description="整理 Clash Verge Rev、Shadowrocket 小火箭、v2rayN 与 sing-box 等开源/主流代理客户端，说明手机端与电脑端的配置差异及订阅格式区别。"
+  canonicalPath="/clients/"
+>
+  <section class="ed-section">
+    <div class="container ed-container">
+      <Breadcrumb items={[{ label: '客户端教程' }]} />
+      <span class="ed-kicker">CLIENT SOFTWARE & CONFIG</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        手机与电脑客户端教程中心
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:24px;">
+        服务商仅提供节点与订阅链接，实际连接需搭配开源或正版第三方客户端。购买前请确认后台支持标准通用订阅，避免被迫安装闭源程序。
+      </p>
+
+      <div class="ed-grid-3" style="margin-bottom:28px;">
+        {
+          CLIENTS.map((c) => (
+            <article class="ed-card" style="display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h2 style="margin:0;font-size:1.08rem;">{c.name}</h2>
+                <span class="ed-tag ed-tag-sage">{c.badge}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--ed-muted);margin-bottom:4px;">平台：{c.platforms}</div>
+              <div style="font-size:0.8rem;color:var(--ed-muted);margin-bottom:10px;">协议：{c.protocols}</div>
+              <p style="margin:0 0 14px;font-size:0.86rem;color:var(--ed-muted);flex:1;">{c.summary}</p>
+              <a class="ed-btn ed-btn-outline ed-btn-sm" href={c.guideUrl}>查看相关指南 →</a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="ed-grid-2">
+        <a class="ed-card" href="/knowledge/clients/mobile-vs-desktop-tizi/">
+          <span class="ed-tag ed-tag-vermilion">设备差异</span>
+          <h3 style="margin:8px 0 6px;font-size:1.05rem;">手机与电脑使用梯子有哪些区别？</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--ed-muted);">对比移动端蜂窝切网、分应用代理与桌面端 TUN 虚拟网卡、终端代理的本质差异。</p>
+        </a>
+        <a class="ed-card" href="/knowledge/clients/clash-config-vs-subscription/">
+          <span class="ed-tag ed-tag-sage">配置概念</span>
+          <h3 style="margin:8px 0 6px;font-size:1.05rem;">Clash 配置文件与订阅地址有什么区别？</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--ed-muted);">理清远程订阅 URL、本地 YAML 配置文件、策略组与规则集的关系。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

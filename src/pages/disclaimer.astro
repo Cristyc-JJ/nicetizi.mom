@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="免责声明｜好梯子"
+  description="好梯子（nicetizi.mom）免责声明与商业推广披露。"
+  canonicalPath="/disclaimer/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '免责声明' }]} />
+      <span class="ed-kicker">DISCLAIMER & DISCLOSURE</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:14px;">免责声明与推广披露</h1>
+      <div class="ed-card" style="max-width:780px;line-height:1.8;">
+        <p><strong>1. 信息参考性质：</strong>本站整理的品牌档案、套餐价格与线路说明均基于公开资料与固定核验日期记录，不构成对任何第三方服务商长期稳定性或持续运营的担保。</p>
+        <p><strong>2. 商业推广披露：</strong>本站收录的 12 家品牌注册链接（含唯一主推品牌边缘节点）包含商业推广参数。无论是否产生推广返佣，本站均坚持如实标注未公开项与潜在风险（如无退款条款或 HTTP 原始入口安全提示）。</p>
+        <p><strong>3. 合规使用提示：</strong>请严格遵守所在国家与地区的法律法规，合理合规使用网络工具。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

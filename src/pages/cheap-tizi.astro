@@ -1,0 +1,44 @@
+---
+import '../styles/pages/home.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BrandIndexList from '../components/BrandIndexList.astro';
+import PlanComparisonTable from '../components/PlanComparisonTable.astro';
+import { BRANDS } from '../data/brands';
+
+const cheapBrands = BRANDS.filter(
+  (b) => b.categories.includes('cheap') || b.startingMonthly.includes('15') || b.startingMonthly.includes('18') || b.startingMonthly.includes('22')
+);
+---
+
+<BaseLayout
+  title="2026–2027 便宜梯子推荐：¥15–¥22 低门槛月付指南｜好梯子"
+  description="便宜梯子推荐专题：整理明确月付 ¥15–¥22 起步的收录品牌，强调不能只看月费而忽略倍率与设备限制。"
+  canonicalPath="/cheap-tizi/"
+>
+  <section class="ed-section-tight">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '便宜梯子推荐' }]} />
+      <span class="ed-kicker">LOW-THRESHOLD MONTHLY PLANS</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:10px;">
+        2026–2027 便宜梯子推荐：低门槛月付试错方案
+      </h1>
+      <p class="ed-section-desc" style="margin-bottom:18px;">
+        控制首单试错成本最有效的方式是选择明确按月支付的入门小包（¥15–¥22/月），而不是被超低价年付绑定。
+      </p>
+      <div class="ed-callout ed-callout-warn">
+        <strong>注意：</strong>低价套餐需重点核对节点流量倍率与同时在线设备上限。
+        <a href="/knowledge/plans-lines/why-not-only-monthly-fee/">为什么套餐不能只看月费？ →</a>
+      </div>
+    </div>
+  </section>
+
+  <BrandIndexList brands={cheapBrands} title="低门槛月付起步品牌" kicker="BUDGET ENTRY" />
+
+  <section class="ed-section">
+    <div class="ed-container">
+      <h2 class="ed-section-title" style="margin-bottom:14px;">低价入门月付资料表</h2>
+      <PlanComparisonTable brands={cheapBrands} showAllPlans={false} />
+    </div>
+  </section>
+</BaseLayout>

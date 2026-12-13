@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="关于好梯子（nicetizi.mom）：编辑原则与资料核验方法｜好梯子"
+  description="了解好梯子（nicetizi.mom）的编辑立场、12 家品牌收录原则、唯一主推披露以及拒绝虚假跑分的内容标准。"
+  canonicalPath="/about/"
+>
+  <section class="ed-section">
+    <div class="ed-container">
+      <Breadcrumb items={[{ label: '关于我们' }]} />
+      <span class="ed-kicker">ABOUT US</span>
+      <h1 class="ed-section-title" style="font-size:2rem;margin-bottom:14px;">关于好梯子（nicetizi.mom）</h1>
+
+      <div class="ed-card" style="max-width:780px;">
+        <h2 style="margin:0 0 10px;font-size:1.18rem;">一、站点定位</h2>
+        <p style="margin:0 0 14px;line-height:1.8;">
+          好梯子是一个聚焦购买决策、套餐资料核验与客户端使用指导的中文网络选购杂志与资料门户。我们整理 12 家收录品牌的基础档案、分周期套餐价格、客户端适配与故障排查方法，帮助用户在购买前了解不同服务之间的真实差异。
+        </p>
+
+        <h2 style="margin:0 0 10px;font-size:1.18rem;">二、编辑与核验原则</h2>
+        <ul style="margin:0 0 14px;padding-left:18px;line-height:1.8;">
+          <li><strong>不虚构测试结论</strong>：不编造“9.9 分”主观评分、不伪造测速截图或虚假用户评价。</li>
+          <li><strong>未公开项如实标注</strong>：对未在公开渠道核实到的季付/半年付价格或并发限制，明确标注「以官网实时页面为准」或「部分待核验」。</li>
+          <li><strong>商业披露透明</strong>：明确披露边缘节点为全站唯一主推品牌，并说明部分品牌注册链接包含推广返佣参数。</li>
+        </ul>
+
+        <h2 style="margin:0 0 10px;font-size:1.18rem;">三、联系与纠错</h2>
+        <p style="margin:0;line-height:1.8;">
+          如发现任意品牌套餐价格或线路资料与官网实时页面存在出入，请查阅 <a href="/corrections/">内容纠错指南</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
